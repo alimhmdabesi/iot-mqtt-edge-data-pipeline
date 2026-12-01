@@ -83,8 +83,6 @@ The paper distills four deployment rules: QoS per message class · durable edge 
 }
 ```
 
-*(Replace `alimhmdabesi` with the actual GitHub account this repository is published under.)*
-
 ## Notes for Readers
 
 - The qualitative comparisons in the paper (e.g., Table III) are the author's synthesis, not experimental results, and are labeled as such in the original text.
