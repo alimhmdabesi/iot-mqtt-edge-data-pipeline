@@ -203,8 +203,6 @@ Tehran, Iran
 
 <div align="center">
 
-**⭐ Thank you for visiting this research repository!**
-
 *Exploring the intersection of IoT communication, edge computing, and cloud data pipelines.*
 
 </div>
