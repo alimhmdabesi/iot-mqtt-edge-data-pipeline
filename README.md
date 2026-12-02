@@ -1,75 +1,172 @@
-# An Integrated IoT-to-Cloud Data Pipeline Based on MQTT Messaging and Edge Computing
+<div align="center">
+
+# 🌐 An Integrated IoT-to-Cloud Data Pipeline
+### Based on MQTT Messaging and Edge Computing
 
 **Architecture and Qualitative Analysis**
 
-Ali Mohammad Abesi · Department of Computer Engineering · Iran University of Science and Technology · Autumn 2026
+[![Research](https://img.shields.io/badge/Type-Academic%20Research-2563eb?style=for-the-badge)](https://github.com/alimhmdabesi/iot-mqtt-edge-data-pipeline)
+[![Domain](https://img.shields.io/badge/Domain-IoT%20%7C%20Edge%20Computing-0f766e?style=for-the-badge)](https://github.com/alimhmdabesi/iot-mqtt-edge-data-pipeline)
+[![Protocol](https://img.shields.io/badge/Protocol-MQTT-7c3aed?style=for-the-badge)](https://mqtt.org/)
 
-This repository hosts the research paper, the accompanying conference-style presentation, and supporting materials for an architecture-centered study of an integrated IoT-to-cloud data pipeline in which devices publish telemetry over MQTT, computationally significant processing is placed at the network edge, and data flows through a cloud MQTT broker, a backend ingestion service, a time-series database, and an API into a dashboard.
+*A research-led exploration of MQTT communication and edge-side processing in an integrated IoT-to-cloud data pipeline.*
 
-## Repository Structure
+</div>
 
-```text
-iot-mqtt-edge-data-pipeline/
-├── README.md                                  ← You are here
-├── paper/
-│   └── An-Integrated_IoT-to-Cloud_Data_Pipeline_Based_on_MQTT_Messaging_and_Edge_Computing.pdf
-├── presentation/
-│   └── IoT_MQTT_Edge_Presentation.pptx        ← 15-slide talk based on the paper
-├── figures/
-│   └── architecture.png                        ← Fig. 1, extracted from the paper
-└── references/
-    └── REFERENCES.md                           ← Full reference list, reproduced from the paper
-```
+---
 
-## About the Paper
+## 🧭 Table of Contents
+- [📌 Project Overview](#-project-overview)
+- [🎯 Research Motivation](#-research-motivation)
+- [❓ Research Questions](#-research-questions)
+- [🧩 Reference Architecture](#-reference-architecture)
+- [🔍 Main Components](#-main-components)
+- [💡 Key Takeaways](#-key-takeaways)
+- [🧪 Methodology and Scope](#-methodology-and-scope)
+- [📁 Repository Contents](#-repository-contents)
+- [📚 How to Cite](#-how-to-cite)
+- [📝 Notes for Readers](#-notes-for-readers)
+- [📄 License](#-license)
+- [👤 Author](#-author)
 
-The study combines a narrative literature review with qualitative architectural analysis. It reports **no new experimental measurements**; every factual claim is attributed to verified published sources, and the authors' own synthesis is explicitly labeled as such throughout the paper.
+---
 
-A research gap documented across the reviewed corpus — protocol studies, edge surveys, and system deployments that treat MQTT delivery semantics and pipeline-level guarantees in isolation — motivates three research questions:
+## 📌 Project Overview
 
-- **RQ1** — How can MQTT provide lightweight and reliable communication in IoT architectures, and what are the limits of the guarantees it provides?
-- **RQ2** — Under which conditions does introducing an edge tier reduce latency and bandwidth consumption in an MQTT-based pipeline, and what preconditions and limits follow from an analytical decomposition?
-- **RQ3** — What benefits and residual limitations does an integrated IoT-to-cloud architecture exhibit across the evaluation criteria, and which of its benefits are conditional on deployment engineering rather than inherent?
+This repository contains the research paper, its accompanying presentation, and supporting material for an architecture-centered study of an integrated **Internet of Things (IoT)-to-cloud data pipeline**.
 
-### Contributions
+The architecture examines how IoT devices publish telemetry through **MQTT**, how selected processing tasks can be performed closer to data sources at the **network edge**, and how information can then move through a cloud MQTT broker, backend ingestion service, time-series database, and API to a dashboard.
 
-The paper's contribution is deliberately integrative rather than instrumental, and is fourfold:
+The study combines a **narrative literature review** with **qualitative architectural analysis**. It focuses on communication guarantees, edge processing, data movement, latency, bandwidth, reliability, and deployment considerations.
 
-1. **C1 — Critical comparative analysis.** A verified-bibliography comparison of protocol studies, edge surveys, and recent system work (Table I of the paper), from which the research gap is derived.
-2. **C2 — Integrative reference architecture.** An explicit component-level architecture for the device-to-dashboard pipeline unifying the telemetry path, the reverse command path, two security domains, and outage behavior — an organization of established mechanisms, not new mechanisms.
-3. **C3 — Analytical modeling.** Assumption-bounded first-order models of local edge response latency (Eq. 1), end-to-end dashboard latency (Eq. 2), and uplink bandwidth (Eq. 3) that make the preconditions of the edge tier's benefits explicit and double as a measurement plan.
-4. **C4 — Design guidance.** Conditional engineering rules — per-message-class QoS, durable edge buffering, the limits of shared subscriptions, per-link authentication — distilled as auditable deployment requirements.
+> **In a nutshell:** the project explores how an edge tier can complement MQTT-based communication in an IoT-to-cloud pipeline—and under which conditions the expected benefits may or may not materialize.
 
-No new measurements, protocol, or algorithm are reported, and combining MQTT with edge computing is not claimed as novel.
+## 🎯 Research Motivation
 
-### Reference Architecture
+As IoT deployments grow, continuously forwarding all device data to centralized cloud services can raise practical concerns around:
 
-The pipeline studied in the paper:
+- ⏱️ **Latency:** the time required for data to travel to cloud services and for a response to return.
+- 🌐 **Bandwidth:** the amount of telemetry that must traverse the network uplink.
+- ⚙️ **Processing placement:** deciding which operations should run near devices and which belong in the cloud.
+- 🔄 **Reliability:** handling temporary connectivity loss and preserving data for later delivery.
+- 🔐 **Security:** protecting communication links and controlling access across different parts of the pipeline.
+
+The paper examines an edge-augmented architecture as one way to address these concerns. Its benefits are treated as **conditional on deployment design**, rather than automatic properties of adding an edge layer.
+
+## ❓ Research Questions
+
+| ID | Research question |
+|:---:|---|
+| **RQ1** | How can MQTT provide lightweight and reliable communication in IoT architectures, and what are the limits of the guarantees it provides? |
+| **RQ2** | Under which conditions does introducing an edge tier reduce latency and bandwidth consumption in an MQTT-based pipeline, and what preconditions and limits follow from an analytical decomposition? |
+| **RQ3** | What benefits and residual limitations does an integrated IoT-to-cloud architecture exhibit across the evaluation criteria, and which benefits are conditional on deployment engineering rather than inherent? |
+
+## 🧩 Reference Architecture
+
+The pipeline studied in the paper connects device-side telemetry collection to cloud-side storage and visualization, while also accounting for a reverse command path.
+
+<div align="center">
 
 ![Integrated IoT-to-cloud data pipeline](figures/architecture.png)
 
-*Fig. 1: Integrated IoT-to-cloud data pipeline. Solid arrows: telemetry (uplink); dashed arrows: downlink control path. TLS terminates at the edge broker (device–edge link) and at the cloud broker (bridge link). The bridge holds the deployment-engineered durable local buffer (store-and-forward with backfill on reconnect); downlink commands return through the cloud broker, the bridge, and the edge broker to the actuators.*
+**Figure 1. Integrated IoT-to-cloud data pipeline**
 
-The stage-by-stage data flow comprises six stages: (1) acquisition and publishing, (2) edge subscription and processing, (3) uplink bridging, (4) backend ingestion and persistence, (5) presentation and alerting, and (6) downlink control.
+</div>
 
-### Key Takeaways
+**How to read the diagram**
 
-- **MQTT:** the weakest hop sets the guarantee — the minimum-of-endpoints QoS rule means a multi-hop delivery chain is only as strong as its weakest negotiated hop, and protocol-level exactly-once delivery must be complemented by application-level idempotent processing.
-- **Edge:** the edge tier helps only with real filtering and buffering — if the edge merely forwards everything, the architecture degenerates to the cloud-centric case with added complexity.
-- **Pipeline:** benefits are engineered, not automatic — durable local buffering, disciplined topic and QoS design, and explicit security configuration must be built into the deployment.
+- **Solid arrows** represent the telemetry (uplink) path.
+- **Dashed arrows** represent the downlink control path.
+- TLS terminates at the edge broker for the device–edge link and at the cloud broker for the bridge link.
+- The bridge contains the deployment-engineered durable local buffer, supporting store-and-forward behavior and backfill after reconnection.
+- Downlink commands travel back through the cloud broker, bridge, and edge broker to the actuators.
 
-The paper distills four deployment rules: QoS per message class · durable edge buffer · TLS + topic ACL · versioned schemas.
+### 🔁 Data-flow stages
 
-## Contents in Detail
+1. **Acquisition and publishing** — devices collect measurements and publish telemetry.
+2. **Edge subscription and processing** — edge-side services subscribe to messages and perform selected processing.
+3. **Uplink bridging** — messages are forwarded from the edge environment toward the cloud.
+4. **Backend ingestion and persistence** — backend services ingest data and persist it in storage.
+5. **Presentation and alerting** — APIs and dashboards expose information for monitoring.
+6. **Downlink control** — commands return from cloud-side services toward actuators.
 
-| Path | Description |
-| --- | --- |
-| [`paper/`](paper/) | The full research paper (PDF, 10 pages) — narrative literature review, MQTT communication analysis, edge computing discussion, the integrated pipeline, architectural analysis, and conclusions. |
-| [`presentation/`](presentation/) | A 15-slide presentation covering the same material: cloud vs. edge comparison, the edge tier, bandwidth effects, MQTT broker semantics, QoS levels, protocol comparison, guarantee limits, the integrated pipeline, security domains, outage handling, latency equations, and takeaways. |
-| [`figures/architecture.png`](figures/architecture.png) | The reference architecture diagram (Fig. 1), extracted at full resolution (3000 × 1600 px) from the paper PDF. |
-| [`references/REFERENCES.md`](references/REFERENCES.md) | The complete reference list of 21 works (2008–2026), reproduced from the paper with DOIs where available. |
+## 🔍 Main Components
 
-## How to Cite
+| Component | Role in the architecture |
+|---|---|
+| 📟 **IoT devices** | Acquire sensor measurements and publish telemetry. |
+| 📨 **Edge MQTT broker** | Handles device-side publish/subscribe communication. |
+| ⚙️ **Edge processing engine** | Performs selected processing close to the data source. |
+| 🌉 **MQTT bridge** | Connects edge-side messaging to the cloud-side broker and supports buffered forwarding. |
+| ☁️ **Cloud MQTT broker** | Receives messages forwarded from the edge environment. |
+| 🧰 **Backend ingestion service** | Receives and processes incoming data for persistence. |
+| 🗄️ **Time-series database** | Stores time-indexed telemetry. |
+| 📊 **API and dashboard** | Makes stored information available for visualization and monitoring. |
+| 🎛️ **Actuators** | Receive commands through the downlink control path. |
+
+## 💡 Key Takeaways
+
+### 📨 MQTT: delivery guarantees have limits
+
+The weakest hop can constrain the guarantee across a multi-hop delivery chain. The paper discusses the minimum-of-endpoints QoS rule and emphasizes that protocol-level exactly-once delivery does not, by itself, guarantee exactly-once processing in the application. Application-level idempotent processing remains important.
+
+### ⚙️ Edge: processing must add value
+
+An edge tier is useful when it performs meaningful local operations such as filtering or buffering. If it simply forwards all data without useful processing, the architecture may add complexity without realizing the intended edge-related benefits.
+
+### 🛠️ Pipeline: benefits depend on engineering
+
+The expected benefits are not automatic. They depend on deployment choices such as durable local buffering, appropriate topic and QoS design, and explicit security configuration.
+
+### ✅ Four deployment rules highlighted by the paper
+
+| Design area | Rule |
+|---|---|
+| Message delivery | Configure **QoS per message class**. |
+| Connectivity outages | Provide a **durable edge buffer**. |
+| Communication security | Use **TLS and topic-level access control (ACL)**. |
+| Data consistency | Use **versioned schemas**. |
+
+## 🧪 Methodology and Scope
+
+The work combines:
+
+- Narrative literature review.
+- Qualitative architectural analysis.
+- Comparative analysis of protocol and system approaches.
+- Discussion of MQTT Quality of Service (QoS) and delivery semantics.
+- Assumption-bounded analytical models for local edge response latency, end-to-end dashboard latency, and uplink bandwidth.
+- Derivation of conditional engineering guidance from the reviewed literature and architectural analysis.
+
+> **Research scope:** This is an architecture-centered review and qualitative analysis. It does not report new experimental measurements, introduce a new communication protocol, or claim a newly invented algorithm. The integration of MQTT and edge computing is not presented as a novel discovery.
+
+The paper's qualitative comparisons are the author's synthesis, not experimental benchmark results. Any performance benefits discussed depend on the assumptions and deployment conditions described in the study.
+
+## 📁 Repository Contents
+
+```text
+iot-mqtt-edge-data-pipeline/
+├── README.md
+├── paper/
+│   └── An-Integrated_IoT-to-Cloud_Data_Pipeline_Based_on_MQTT_Messaging_and_Edge_Computing.pdf
+├── presentation/
+│   └── IoT_MQTT_Edge_Presentation.pptx
+├── figures/
+│   └── architecture.png
+└── references/
+    └── REFERENCES.md
+```
+
+| Resource | Description |
+|---|---|
+| 📄 [`Research Paper`](paper/An-Integrated_IoT-to-Cloud_Data_Pipeline_Based_on_MQTT_Messaging_and_Edge_Computing.pdf) | Full research paper (10 pages), covering the literature review, MQTT communication, edge computing, integrated architecture, analysis, and conclusions. |
+| 🎤 [`Presentation`](presentation/IoT_MQTT_Edge_Presentation.pptx) | 15-slide presentation accompanying the paper. |
+| 🖼️ [`Architecture Diagram`](figures/architecture.png) | Figure 1, extracted from the paper at 3000 × 1600 px. |
+| 📚 [`References`](references/REFERENCES.md) | Reference list of 21 works (2008–2026), reproduced from the paper, with DOIs where available. |
+
+## 📚 How to Cite
+
+If you refer to this work, you may use the following BibTeX entry:
 
 ```bibtex
 @misc{abesi2026iotmqtt,
@@ -77,18 +174,37 @@ The paper distills four deployment rules: QoS per message class · durable edge 
   title        = {An Integrated IoT-to-Cloud Data Pipeline Based on MQTT Messaging and Edge Computing: Architecture and Qualitative Analysis},
   year         = {2026},
   month        = {autumn},
-  institution = {Department of Computer Engineering, Iran University of Science and Technology},
+  institution  = {Department of Computer Engineering, Iran University of Science and Technology},
   address      = {Tehran, Iran},
   url          = {https://github.com/alimhmdabesi/iot-mqtt-edge-data-pipeline}
 }
 ```
 
-## Notes for Readers
+## 📝 Notes for Readers
 
-- The qualitative comparisons in the paper (e.g., Table III) are the author's synthesis, not experimental results, and are labeled as such in the original text.
-- Illustrative numeric values used in the presentation (e.g., the bandwidth example on slide 4) are assumed for demonstration, not measured data.
-- The paper's future work is to measure the filtering ratio and overhead terms of Eq. (3) in real deployments.
+- The qualitative comparisons in the paper (including Table III) represent the author's synthesis; they are not experimental results.
+- Numeric values used illustratively in the presentation—for example, the bandwidth example on slide 4—are assumed for demonstration and are not measured data.
+- The paper identifies measuring the filtering ratio and the overhead terms in Equation (3) under real deployment conditions as future work.
 
-## License
+## 📄 License
 
-No open-source license has been declared for this repository's contents. The paper, presentation, and figures are the author's research materials — please contact the author before redistributing or reusing them beyond fair academic citation.
+No open-source license has been declared for this repository. The paper, presentation, and figures are the author's research materials. Please contact the author before redistributing or reusing these materials beyond fair academic citation.
+
+## 👤 Author
+
+**Ali Mohammad Abesi**  
+Department of Computer Engineering  
+Iran University of Science and Technology  
+Tehran, Iran
+
+**Academic term:** Autumn 2026
+
+---
+
+<div align="center">
+
+**⭐ Thank you for visiting this research repository!**
+
+*Exploring the intersection of IoT communication, edge computing, and cloud data pipelines.*
+
+</div>
